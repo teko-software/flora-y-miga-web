@@ -33,16 +33,15 @@
     var heroImg = $('.hero__bg img');
     var tareas = [
       document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
-      heroImg && heroImg.decode ? heroImg.decode().catch(function () {}) : Promise.resolve(),
-      document.readyState === 'complete' ? Promise.resolve() : new Promise(function (ok) { addEventListener('load', ok, { once: true }); })
-    ];
+      heroImg && heroImg.decode ? heroImg.decode().catch(function () {}) : Promise.resolve()
+    ]; // solo portada y fuentes: el resto de las fotos carga mientras la persona ya ve la página
     var hechas = 0; tareas.forEach(function (t) { t.then(function () { hechas++; }); });
-    var MIN = 1700, MAX = 7000, inicio = performance.now(), visto = 0, fin = false, pct = $('#loadPct');
+    var MIN = 600, MAX = 1800, inicio = performance.now(), visto = 0, fin = false, pct = $('#loadPct');
     (function cuadro(now) {
       if (fin) return;
       var t = now - inicio;
       var meta = t > MAX ? 1 : Math.min(hechas / tareas.length, Math.min(1, t / MIN));
-      visto += (meta - visto) * 0.1;
+      visto += (meta - visto) * 0.18;
       if (meta === 1 && visto > 0.995) visto = 1;
       el.style.setProperty('--p', visto.toFixed(3));
       pct.textContent = Math.round(visto * 100) + '%';
