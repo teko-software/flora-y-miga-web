@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flora & Miga · Café & Pastelería</title>
+<meta name="description" content="Menú digital de Flora & Miga. Café, pastelería y meriendas. Armá tu pedido y mandalo por WhatsApp.">
+<meta name="theme-color" content="#F9F6EF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/flor.png">
+<link rel="preload" as="image" href="img/merienda.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<a class="teko-ejemplo" href="https://www.instagram.com/teko.software/" target="_blank" rel="noopener" aria-label="Sitio de ejemplo hecho por Teko Software">
+  <span class="teko-ejemplo__punto"></span>Sitio de ejemplo · <b>Teko Software</b> <span class="teko-ejemplo__cta">¿Querés el tuyo? →</span>
+</a>
+<style>
+.teko-ejemplo{position:fixed;left:14px;bottom:14px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+  background:#0D2B22;color:#EAF6EF;font:500 12.5px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.teko-ejemplo b{color:#5EE6A8;font-weight:700}
+.teko-ejemplo__cta{opacity:.85;margin-left:2px}
+.teko-ejemplo__punto{width:7px;height:7px;border-radius:50%;background:#5EE6A8;box-shadow:0 0 0 3px rgba(94,230,168,.25)}
+@media (max-width:420px){.teko-ejemplo__cta{display:none}}
+</style>
+
+
+<!-- Íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7Z M9 7V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Pantalla de carga: el logo se va llenando de color con el progreso real -->
+<div class="preloader" id="preloader" role="status" aria-live="polite">
+  <div class="preloader__in">
+    <div class="preloader__logo">
+      <img class="preloader__base" src="img/logo.png" alt="" width="645" height="290">
+      <img class="preloader__fill" src="img/logo.png" alt="" width="645" height="290">
+    </div>
+    <p>Preparando tu merienda <b id="loadPct">0%</b></p>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Encabezado -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="nav__brand" aria-label="Flora & Miga, ir al inicio">
+    <img src="img/logo.png" srcset="img/logo.png 1x, img/logo@3x.png 3x" alt="Flora & Miga · Café & Pastelería" width="645" height="290">
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#antojos">Antojos</a>
+    <a href="#menu">Menú</a>
+    <a href="#meriendas">Meriendas</a>
+    <a href="#visitanos">Visitanos</a>
+  </nav>
+  <div class="nav__actions">
+    <span class="status js-status"><i></i><b>—</b></span>
+    <button type="button" class="cart-btn" id="cartBtn" aria-label="Ver mi pedido">
+      <svg class="icon"><use href="#i-bag"/></svg>
+      <span class="cart-btn__count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- Portada -->
+<section class="hero" aria-label="Bienvenida">
+  <div class="hero__bg"><img src="img/merienda.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="petalos" data-petalos="9" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light"><span class="js-status status status--hero"><i></i><b>—</b></span> Café & Pastelería · Oberá</p>
+      <div class="hero__title">
+        <h1 data-split>Pequeños momentos,<br><em>grandes sabores.</em></h1>
+        <div class="seal seal--mini" aria-hidden="true">
+          <svg class="seal__ring" viewBox="0 0 200 200"><use href="#selloTexto"/></svg>
+          <img src="img/flor.png" alt="">
+        </div>
+      </div>
+      <p class="hero__lead" id="descripcion"></p>
+      <div class="hero__cta">
+        <a href="#menu" class="btn btn--light">Ver el menú <svg class="icon"><use href="#i-chev"/></svg></a>
+        <a href="#" class="btn btn--ghost js-wa"><svg class="icon"><use href="#i-whatsapp"/></svg>Pedir por WhatsApp</a>
+      </div>
+      <ul class="hero__facts">
+        <li><b>Lun a Sáb</b><span>8 a 20 h</span></li>
+        <li><b>Domingos</b><span>9 a 13 h</span></li>
+        <li><b>Retiro o envío</b><span>pedido por WhatsApp</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="seal seal--hero" aria-hidden="true">
+    <svg class="seal__ring" viewBox="0 0 200 200">
+      <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+      <g id="selloTexto"><text><textPath href="#circ" textLength="452" lengthAdjust="spacing">PEQUEÑOS MOMENTOS · GRANDES SABORES ·</textPath></text></g>
+    </svg>
+    <img src="img/flor.png" alt="">
+  </div>
+  <a href="#antojos" class="hero__scroll" aria-label="Bajar a los antojos">
+    <span class="hero__mouse"><span></span></span>
+    <small>Deslizá</small>
+  </a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee"></div>
+</div>
+
+<!-- Antojos -->
+<section class="section" id="antojos" aria-labelledby="t-antojos">
+  <div class="section__head">
+    <p class="eyebrow reveal">Los más pedidos</p>
+    <h2 id="t-antojos" data-split>Antojos <em>de la casa</em></h2>
+    <p class="section__sub reveal">Los que vuelan de la vitrina. Tocá cualquiera para verlo de cerca.</p>
+  </div>
+  <div class="rail-wrap">
+    <button type="button" class="rail-arrow rail-arrow--prev" data-rail="-1" aria-label="Ver anteriores"><svg class="icon"><use href="#i-chev"/></svg></button>
+    <div class="rail" id="rail" tabindex="0" aria-label="Productos destacados"></div>
+    <button type="button" class="rail-arrow rail-arrow--next" data-rail="1" aria-label="Ver siguientes"><svg class="icon"><use href="#i-chev"/></svg></button>
+  </div>
+</section>
+
+<!-- Menú -->
+<section class="section section--menu" id="menu" aria-labelledby="t-menu">
+  <div class="section__head">
+    <p class="eyebrow reveal">Nuestra carta</p>
+    <h2 id="t-menu" data-split>El <em>menú</em></h2>
+    <p class="section__sub reveal">Todo se prepara al momento. Tocá un producto para verlo o sumalo con +.</p>
+  </div>
+  <div class="menu-tools" id="menuTools">
+    <div class="chips" id="chips" aria-label="Categorías"><span class="chips__ind" aria-hidden="true"></span></div>
+    <label class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <span class="sr-only">Buscar en el menú</span>
+      <input type="search" id="search" placeholder="Buscar: latte, cheesecake…" autocomplete="off">
+      <small id="searchCount"></small>
+    </label>
+  </div>
+  <div id="menuBody"></div>
+  <p class="empty" id="empty" hidden>No encontramos nada con ese nombre. Probá con otra palabra.</p>
+</section>
+
+<!-- Meriendas (sección oscura) -->
+<section class="section section--dark" id="meriendas" aria-labelledby="t-mer">
+  <svg class="wave wave--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0v40c160 30 320 40 480 20s320-50 480-30 320 50 480 30V0Z"/></svg>
+  <div class="section__head">
+    <p class="eyebrow eyebrow--light reveal">La hora más linda del día</p>
+    <h2 id="t-mer" data-split>Meriendas <em>para compartir</em></h2>
+    <p class="section__sub reveal">Combos pensados para tu pausa. Elegí el tuyo y lo preparamos al momento.</p>
+  </div>
+  <div class="combos" id="combos"></div>
+</section>
+
+<!-- Frase -->
+<section class="quote" aria-label="Frase de la casa">
+  <svg class="wave wave--choco" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0v40c160 30 320 40 480 20s320-50 480-30 320 50 480 30V0Z"/></svg>
+  <div class="quote__bg" data-speed=".15"><img src="img/merienda-verano.jpg" alt="" loading="lazy"></div>
+  <blockquote class="reveal reveal--zoom">
+    <p>Pequeños momentos,<br><em>grandes sabores.</em></p>
+    <footer>— Flora & Miga</footer>
+  </blockquote>
+</section>
+
+<!-- Instagram -->
+<section class="section" id="instagram" aria-labelledby="t-ig">
+  <div class="section__head">
+    <p class="eyebrow reveal js-ig-handle">@floraymiga.cafe</p>
+    <h2 id="t-ig" data-split>Seguinos en <em>Instagram</em></h2>
+    <p class="section__sub reveal">Lo que sale del horno cada día, novedades y meriendas de temporada.</p>
+  </div>
+  <div class="gallery" id="gallery"></div>
+  <div class="center reveal"><a class="btn btn--dark js-ig" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-instagram"/></svg>Ver perfil de Instagram</a></div>
+</section>
+
+<!-- Visitanos -->
+<section class="visit" id="visitanos" aria-labelledby="t-visit">
+  <div class="visit__card reveal reveal--left">
+    <img class="visit__logo" src="img/logo.png" alt="" loading="lazy">
+    <h2 id="t-visit">Te esperamos <em>con la mesa puesta</em></h2>
+    <ul class="visit__info">
+      <li><svg class="icon"><use href="#i-pin"/></svg><span>Dirección</span><a class="js-maps" id="dir" href="#" target="_blank" rel="noopener"></a></li>
+      <li><svg class="icon"><use href="#i-clock"/></svg><span>Horario</span><p id="horario"></p></li>
+      <li><svg class="icon"><use href="#i-whatsapp"/></svg><span>Pedidos</span><a class="js-wa" href="#">Escribinos por WhatsApp</a></li>
+      <li><svg class="icon"><use href="#i-instagram"/></svg><span>Instagram</span><a class="js-ig js-ig-handle" href="#" target="_blank" rel="noopener"></a></li>
+    </ul>
+    <div class="visit__cta">
+      <a class="btn btn--dark js-wa" href="#"><svg class="icon"><use href="#i-whatsapp"/></svg>Escribinos</a>
+      <a class="btn btn--outline js-maps" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg>Cómo llegar</a>
+    </div>
+  </div>
+  <div class="visit__photo reveal reveal--wipe">
+    <img src="img/local.jpg" alt="Frente de Flora & Miga con su toldo rosa, mesitas en la vereda y el pizarrón" loading="lazy">
+    <span class="visit__sticker" id="sticker"></span>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="verde" aria-hidden="true"></div>
+  <img class="footer__logo" src="img/logo.png" srcset="img/logo.png 1x, img/logo@3x.png 3x" alt="Flora & Miga · Café & Pastelería" loading="lazy">
+  <p class="footer__quote">“Pequeños momentos, grandes sabores.”</p>
+  <nav class="footer__links" aria-label="Redes">
+    <a class="js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+    <a class="js-wa" href="#" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+    <a class="js-maps" href="#" target="_blank" rel="noopener" aria-label="Cómo llegar"><svg class="icon"><use href="#i-pin"/></svg></a>
+  </nav>
+  <p class="footer__small">Precios en pesos argentinos. Pedidos por WhatsApp.</p>
+  <p class="footer__credit">Diseñado por <a href="https://www.instagram.com/teko.software/" target="_blank" rel="noopener">teko software</a></p>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Volver arriba">
+  <svg class="to-top__ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><circle cx="26" cy="26" r="23"/></svg>
+  <svg class="icon"><use href="#i-arrow"/></svg>
+</button>
+
+<button type="button" class="cartbar" id="cartbar" hidden>
+  <span class="cartbar__count" id="cartbarCount">0</span>
+  <span>Ver mi pedido</span>
+  <b id="cartbarTotal">$0</b>
+</button>
+
+<!-- Ficha de producto -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button type="button" class="icon-btn modal__close" data-close aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="modal__media" id="mMedia"></div>
+    <div class="modal__body">
+      <p class="eyebrow" id="mCat"></p>
+      <h3 id="mTitle"></h3>
+      <p class="modal__desc" id="mDesc"></p>
+      <label class="field"><span>Aclaraciones (opcional)</span><input id="mNote" maxlength="80" placeholder="Ej: con leche de almendras, sin azúcar…"></label>
+      <div class="modal__buy">
+        <div class="qty" role="group" aria-label="Cantidad">
+          <button type="button" data-q="-1" aria-label="Uno menos"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <output id="mQty">1</output>
+          <button type="button" data-q="1" aria-label="Uno más"><svg class="icon"><use href="#i-plus"/></svg></button>
+        </div>
+        <button type="button" class="btn btn--dark btn--block" id="mAdd">Agregar · <span id="mPrice"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pedido -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__backdrop" data-close-cart></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__head">
+      <div><h3 id="drawerTitle">Tu pedido</h3><small id="drawerCount"></small></div>
+      <button type="button" class="icon-btn" data-close-cart aria-label="Cerrar pedido"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer__empty" id="drawerEmpty">
+      <img src="img/flor.png" alt="">
+      <p>Tu pedido está vacío.<br>¿Un cafecito con algo dulce?</p>
+      <button type="button" class="btn btn--dark" data-close-cart data-goto="#antojos">Ver antojos</button>
+    </div>
+    <div class="drawer__scroll" id="drawerScroll">
+      <ul class="drawer__items" id="cartItems"></ul>
+      <form class="drawer__form" id="cartForm" novalidate>
+        <fieldset class="seg">
+          <legend>¿Cómo lo recibís?</legend>
+          <label><input type="radio" name="mode" value="retiro" checked><span>Retiro en el local</span></label>
+          <label><input type="radio" name="mode" value="envio"><span>Envío a coordinar</span></label>
+        </fieldset>
+        <label class="field"><span>Tu nombre</span><input name="name" maxlength="40" autocomplete="given-name" placeholder="¿A nombre de quién?"></label>
+        <label class="field" id="addrField" hidden><span>Dirección</span><input name="addr" maxlength="80" autocomplete="street-address" placeholder="Calle, número, referencia"></label>
+        <label class="field"><span>Aclaraciones (opcional)</span><input name="note" maxlength="140" placeholder="Algo que tengamos que saber"></label>
+      </form>
+    </div>
+    <div class="drawer__foot" id="drawerFoot">
+      <div class="drawer__total"><span>Total</span><b id="cartTotal">$0</b></div>
+      <p class="drawer__error" id="cartError" role="alert" hidden></p>
+      <button type="button" class="btn btn--wa btn--block" id="sendOrder"><svg class="icon"><use href="#i-whatsapp"/></svg>Enviar pedido por WhatsApp</button>
+      <button type="button" class="link-btn" id="clearCart">Vaciar pedido</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><img src="img/flor.png" alt=""><span></span></div>
+
+<script src="config.js?v=7"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>
