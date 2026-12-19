@@ -1,8 +1,8 @@
 /* Flora & Miga · menú digital con pedido por WhatsApp.
-   Los datos del negocio están en config.js. */
+   Los datos del negocio vienen de la base de teko (carta.js, que carga este archivo); config.js es el respaldo. */
 (function () {
   'use strict';
-  var C = CONFIG;
+  var C = window.CARTA || CONFIG;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement;
@@ -22,7 +22,9 @@
   var wa = function (t) { return 'https://wa.me/' + C.whatsapp + (t ? '?text=' + encodeURIComponent(t) : ''); };
   var igUrl = 'https://www.instagram.com/' + C.instagram + '/';
   var mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.direccion + ', ' + C.ciudad);
-  var foto = function (it) { return '<img src="img/' + it.img + '" alt="' + esc(it.nombre) + '" loading="lazy"' + (it.pos ? ' style="object-position:' + it.pos + '"' : '') + '>'; };
+  /* Las fotos de productos nuevos vienen de la base (https://...); las demás están en img/. */
+  var rutaImg = function (img) { return /^https:\/\//.test(img) ? img : 'img/' + img; };
+  var foto = function (it) { return '<img src="' + esc(rutaImg(it.img)) + '" alt="' + esc(it.nombre) + '" loading="lazy"' + (it.pos ? ' style="object-position:' + it.pos + '"' : '') + '>'; };
 
   /* ---------- Pantalla de carga: el logo se llena con el progreso real ---------- */
   function preloader(listo) {
@@ -113,7 +115,7 @@
   $('#combos').className = 'combos stagger';
   $('#combos').innerHTML = combos ? combos.items.map(function (it, i) {
     return '<article class="combo" style="--i:' + i + '" data-open="' + it.id + '"><div class="combo__img">' + foto(it) + (it.tag ? '<span class="badge">' + esc(it.tag) + '</span>' : '') + '</div>' +
-      '<div class="combo__body"><h3>' + esc(it.nombre) + '</h3><p>' + esc(it.desc) + '</p><div class="card__foot"><span class="price">' + plata(it.precio) + '</span>' +
+      '<div class="combo__body"><h3>' + esc(it.nombre) + '</h3><p>' + esc(it.desc || '') + '</p><div class="card__foot"><span class="price">' + plata(it.precio) + '</span>' +
       '<button type="button" class="add add--light" data-add="' + it.id + '" aria-label="Agregar ' + esc(it.nombre) + '"><svg class="icon"><use href="#i-plus"/></svg></button></div></div></article>';
   }).join('') : '';
 
@@ -131,9 +133,9 @@
     return '<section class="cat" id="cat-' + c.id + '" data-cat="' + c.id + '">' +
       '<div class="cat__head reveal"><span class="cat__num">' + String(n + 1).padStart(2, '0') + '</span><h3>' + esc(c.nombre) + '</h3><p>' + esc(c.nota) + '</p></div>' +
       '<div class="cards stagger">' + c.items.map(function (it, i) {
-        return '<article class="card" style="--i:' + i + '" data-id="' + it.id + '" data-open="' + it.id + '" data-q="' + esc(norm(it.nombre + ' ' + it.desc)) + '">' +
+        return '<article class="card" style="--i:' + i + '" data-id="' + it.id + '" data-open="' + it.id + '" data-q="' + esc(norm(it.nombre + ' ' + (it.desc || ''))) + '">' +
           '<div class="card__img">' + foto(it) + (it.tag ? '<span class="badge">' + esc(it.tag) + '</span>' : '') + '<span class="card__qty">0</span></div>' +
-          '<div class="card__body"><h4>' + esc(it.nombre) + '</h4><p>' + esc(it.desc) + '</p>' +
+          '<div class="card__body"><h4>' + esc(it.nombre) + '</h4><p>' + esc(it.desc || '') + '</p>' +
           '<div class="card__foot"><span class="price">' + plata(it.precio) + '</span>' +
           '<button type="button" class="add" data-add="' + it.id + '" aria-label="Agregar ' + esc(it.nombre) + '"><svg class="icon"><use href="#i-plus"/></svg></button></div></div></article>';
       }).join('') + '</div></section>';
@@ -191,7 +193,7 @@
     $$('.card').forEach(function (c) { var q = porId[c.dataset.id] || 0; c.classList.toggle('in-cart', q > 0); $('.card__qty', c).textContent = q; });
     $('#cartItems').innerHTML = cart.map(function (l, i) {
       var it = items[l.id];
-      return '<li class="line"><img src="img/' + it.img + '" alt=""' + (it.pos ? ' style="object-position:' + it.pos + '"' : '') + '><div><b>' + esc(it.nombre) + '</b>' +
+      return '<li class="line"><img src="' + esc(rutaImg(it.img)) + '" alt=""' + (it.pos ? ' style="object-position:' + it.pos + '"' : '') + '><div><b>' + esc(it.nombre) + '</b>' +
         (l.nota ? '<small>“' + esc(l.nota) + '”</small>' : '<small>' + plata(it.precio) + ' c/u</small>') +
         '<div class="qty"><button type="button" data-line="' + i + '" data-d="-1" aria-label="Uno menos"><svg class="icon"><use href="#i-minus"/></svg></button><output>' + l.qty +
         '</output><button type="button" data-line="' + i + '" data-d="1" aria-label="Uno más"><svg class="icon"><use href="#i-plus"/></svg></button></div></div>' +
@@ -246,7 +248,7 @@
     var it = items[id]; if (!it) return;
     actual = id; mQty = 1; focoPrevio = document.activeElement;
     $('#mMedia').innerHTML = foto(it); $('#mCat').textContent = catDe[id].nombre;
-    $('#mTitle').textContent = it.nombre; $('#mDesc').textContent = it.desc; $('#mNote').value = '';
+    $('#mTitle').textContent = it.nombre; $('#mDesc').textContent = it.desc || ''; $('#mNote').value = '';
     actualizarFicha(); modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden'; setTimeout(function () { $('.modal__close').focus(); }, 300);
   }

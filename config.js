@@ -69,7 +69,7 @@ const CONFIG = {
           "id": "cappuccino",
           "nombre": "Cappuccino",
           "desc": "Espresso doble con leche espumada y arte latte.",
-          "precio": 300000,
+          "precio": 5200,
           "img": "cappuccino.jpg",
           "tag": "Más pedido"
         },
