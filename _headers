@@ -1,0 +1,3 @@
+# Cloudflare Pages: los datos (precios, horarios) siempre frescos, sin quedar viejos en la caché del celular.
+/config.js
+  Cache-Control: no-cache
